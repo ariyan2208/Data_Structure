@@ -28,15 +28,27 @@ top--;
 
 void display(){
     int i;
+    int sum=0;
+    int odd=0,even=0;
     if(top==-1){
         printf("Stack is Empty!!");
         return;
     }
     else{
-        printf("Display alll value: ");
+        printf("Display all value: ");
         for(i=0;i<=top;i++){
-            printf("%d-",stack[i]);
+            printf("%d ", stack[i]);
+            sum+=stack[i];
+            if(stack[i]%2==0){
+                even++;
+            }
+            else{
+                odd++;
+            }
         }
+            printf("\nSum of all Element: %d\n",sum);
+            printf("Even Element= %d\n",even);
+            printf("odd Element= %d\n",odd);
     }
 }
 
