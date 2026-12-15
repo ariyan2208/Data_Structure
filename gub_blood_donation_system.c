@@ -667,7 +667,7 @@ int adminLogin(void) {
         printf("\n=== GUB Blood Bank Login (%d/3) ===\n", i);
         readText("Admin ID: ", id, sizeof(id));
         readText("Password: ", pass, sizeof(pass));
-        if (strcmp(id, "admin") == 0 && strcmp(pass, "1234") == 0) {
+        if (strcmp(id, "gubbds") == 0 && strcmp(pass, "2208") == 0) {
             printf("Login successful!\n");
             return 1;
         }
