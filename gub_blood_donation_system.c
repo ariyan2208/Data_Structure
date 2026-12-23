@@ -7,8 +7,6 @@
 #define LIMIT 500
 #define AREAS 6
 
-/* ================= SYSTEM MODELS ================= */
-
 typedef struct {
     int year, month, day;
 } Date;
@@ -52,8 +50,6 @@ typedef struct {
     int distance;
 } Candidate;
 
-/* ================= SYSTEM STATE ================= */
-
 DonorNode *donorHead = NULL;
 IdNode *idIndexRoot = NULL;
 int donorCount = 0, nextDonorID = 1;
@@ -80,8 +76,6 @@ const int areaGraph[AREAS][AREAS] = {
     {0, 0, 1, 1, 0, 1},
     {1, 1, 1, 1, 1, 0}
 };
-
-/* ================= INPUT & UTILITY HELPERS ================= */
 
 int readInt(const char *msg) {
     char buf[100], extra;
@@ -137,8 +131,6 @@ int askFourMonthsCompleted(void) {
     }
     return 1;
 }
-
-/* ================= DONOR INDEX & REGISTRY ================= */
 
 IdNode *insertIdIndex(IdNode *root, int id, DonorNode *ref) {
     if (!root) {
@@ -331,8 +323,6 @@ void cleanupDonors(void) {
     donorCount = 0;
 }
 
-/* ================= BLOOD REQUESTS & TRIAGE ================= */
-
 void enqueueNormal(Request r) {
     if (qCount == MAX) {
         printf("Standard request queue full!\n");
@@ -447,8 +437,6 @@ void displayRequests(void) {
                rq.id, rq.patient, rq.blood, areas[rq.area - 1]);
     }
 }
-
-/* ================= DISPATCH, UNDO STACK & AREA ROUTING ================= */
 
 void getAreaDistances(int start, int dist[]) {
     int visited[AREAS] = {0}, q[AREAS], f = 0, r = 0;
@@ -626,8 +614,6 @@ void checkNearbyAreas(void) {
         else printf("%s: %d hop(s)\n", areas[i], dist[i]);
     }
 }
-
-/* ================= MENUS & ENTRY POINT ================= */
 
 void requestDesk(void) {
     int c;
